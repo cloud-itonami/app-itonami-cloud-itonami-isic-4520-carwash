@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4520-carwash
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.carwashops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4520-carwash")
+  (:iri-base "https://itonami.cloud/ns/carwash-ops#")
+
+  (class :carwash-ops/WashTicket
+    (:extends [:kotoba/Resource])
+    (:implements [:carwash-ops/DomainGovernedArtifact])
+    (:primary-key :carwash-ops/entityId)
+    (:required [:carwash-ops/entityId :carwash-ops/ticketId :carwash-ops/vehiclePlate :carwash-ops/serviceTier :carwash-ops/intakeTimestamp :carwash-ops/status :carwash-ops/estimatedCost])
+    (:invariant "A WashTicket must transition through intake → in-progress → ready → returned in strict order; no phase may be recorded after the ticket reac")
+    (:meaning "governor"))
+
+  (class :carwash-ops/WashPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:carwash-ops/DomainGovernedArtifact])
+    (:primary-key :carwash-ops/entityId)
+    (:required [:carwash-ops/entityId :carwash-ops/phaseId :carwash-ops/phaseName :carwash-ops/startedAt :carwash-ops/completedAt :carwash-ops/durationSeconds :carwash-ops/qualityScore])
+    (:invariant "No WashTicket may advance to ready status unless at least one compliant EffluentAssessment exists for the associated WashBay's current juris")
+    (:meaning "invariant"))
+
+  (class :carwash-ops/EffluentAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:carwash-ops/DomainGovernedArtifact])
+    (:primary-key :carwash-ops/entityId)
+    (:required [:carwash-ops/entityId :carwash-ops/assessmentId :carwash-ops/jurisdiction :carwash-ops/phLevel :carwash-ops/chemicalOxygenDemand :carwash-ops/totalNitrogen :carwash-ops/compliant])
+    (:invariant "A DischargePermit must be active (not expired) at the time of any wash phase execution; expired permits block phase advancement.")
+    (:meaning "invariant"))
+
+  (class :carwash-ops/DischargePermit
+    (:extends [:kotoba/Resource])
+    (:implements [:carwash-ops/DomainGovernedArtifact])
+    (:primary-key :carwash-ops/entityId)
+    (:required [:carwash-ops/entityId :carwash-ops/permitId :carwash-ops/permitNumber :carwash-ops/issuedAt :carwash-ops/expiresAt :carwash-ops/jurisdiction :carwash-ops/active])
+    (:invariant "An Operator must hold at least basic certification and be active before being assigned to any WashBay.")
+    (:meaning "precondition"))
+
+  (class :carwash-ops/WashBay
+    (:extends [:kotoba/Resource])
+    (:implements [:carwash-ops/DomainGovernedArtifact])
+    (:primary-key :carwash-ops/entityId)
+    (:required [:carwash-ops/entityId :carwash-ops/bayId :carwash-ops/bayName :carwash-ops/capacityVehiclesPerHour :carwash-ops/status :carwash-ops/lastMaintenanceAt :carwash-ops/active])
+    (:invariant "WashPhases within a single WashTicket must follow the canonical sequence: pre-rinse → foam → brush → rinse → dry → polish; no phase may star")
+    (:meaning "invariant"))
+
+  (class :carwash-ops/Operator
+    (:extends [:kotoba/Resource])
+    (:implements [:carwash-ops/DomainGovernedArtifact])
+    (:primary-key :carwash-ops/entityId)
+    (:required [:carwash-ops/entityId :carwash-ops/operatorId :carwash-ops/operatorName :carwash-ops/certificationLevel :carwash-ops/certifiedAt :carwash-ops/totalPhasesCompleted :carwash-ops/active])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A certified wash bay operator with credentials, training records, and assignment history."))
+
+  (relation :carwash-ops/ticketHasPhases
+    (:from :carwash-ops/WashTicket)
+    (:to :carwash-ops/WashPhase)
+    (:foreign-key :carwash-ops/entityId))
+
+  (relation :carwash-ops/ticketRequiresPermit
+    (:from :carwash-ops/WashTicket)
+    (:to :carwash-ops/DischargePermit)
+    (:foreign-key :carwash-ops/entityId))
+
+  (relation :carwash-ops/washBayHostsPhases
+    (:from :carwash-ops/WashBay)
+    (:to :carwash-ops/WashPhase)
+    (:foreign-key :carwash-ops/entityId))
+
+  (relation :carwash-ops/operatorPerformsPhases
+    (:from :carwash-ops/Operator)
+    (:to :carwash-ops/WashPhase)
+    (:foreign-key :carwash-ops/entityId))
+
+  (relation :carwash-ops/washBayGeneratesAssessments
+    (:from :carwash-ops/WashBay)
+    (:to :carwash-ops/EffluentAssessment)
+    (:foreign-key :carwash-ops/entityId))
+
+  (action :carwash-ops/create-wash-ticket
+    (:target :carwash-ops/WashTicket)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new wash ticket at intake, capturing vehicle details, service tier, and customer information."))
+
+  (action :carwash-ops/advance-wash-phase
+    (:target :carwash-ops/WashPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a wash phase from in-progress to completed, recording timing and quality metrics."))
+
+  (action :carwash-ops/submit-effluent-assessment
+    (:target :carwash-ops/EffluentAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new effluent assessment with measured water quality parameters and compliance determination."))
+
+  (action :carwash-ops/renew-discharge-permit
+    (:target :carwash-ops/DischargePermit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Extends the expiration date of an active discharge permit for continued regulatory compliance."))
+
+  (action :carwash-ops/assign-operator-to-bay
+    (:target :carwash-ops/WashBay)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a certified operator to a wash bay for the current operational shift."))
+
+)
