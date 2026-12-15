@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-452-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4520Carwas",
+  "ontologySha256": "99901ec110c077971c262365561a955d8d6d3f23cd0182a7ca67b1091ba8e77f",
+  "ontologyMetadataSha256": "3584ad097948b8d68720077bf32b6a352308cd2896c1921c8ffaa2c6bf5ee38e",
+  "sdkTreeSha256": "e7b49ba6db5118ea72e22578d991eb6b546f9ce6305469e6e79affeec71b9b80",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "00795f19b5c1398ab590e09715aa21e2e8889769de22419284c03e039604e8e4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "17de99c3b3eb627cf3bcada1daa374acc82439f28beb8128061803ac435034d3"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "1f6c78e6f66a5d84fd9aa49ac0daa371127b4b7b477b30de985ceb6acdeeaba3"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceWashPhase.ts",
+      "sha256": "c89eb13661a038d66486be8a8e18fcc7d0e007e4aaa82f01b18341ad0e414df3"
+    },
+    {
+      "path": "sdk/ontology/actions/assignOperatorToBay.ts",
+      "sha256": "98dfeb42c8e1dca4e4485fe79cd63420035e1fae9f81aee161d60ea78d1a86f1"
+    },
+    {
+      "path": "sdk/ontology/actions/createWashTicket.ts",
+      "sha256": "081189490c71c8bd2035e658b123e9bfc73b750ac883fc0aa9b4eadb4c91dd9a"
+    },
+    {
+      "path": "sdk/ontology/actions/renewDischargePermit.ts",
+      "sha256": "3090e69753f778c0e9c83c4ee003bbdd362e7b000ea94440a73f1be98fc251d7"
+    },
+    {
+      "path": "sdk/ontology/actions/submitEffluentAssessment.ts",
+      "sha256": "31acffb13bd50a5e3b92cd34018b24f6a65e07c119597a460b35b76c09e42637"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1ae521a001e4d9943bc2135060551db1f6aac5f04c17e3e3d013704c30b5d0dd"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "efb8f98c4364734047ccc8baa24d2ce00afa534f1ad3ef1def1ac7421ed758cc"
+    },
+    {
+      "path": "sdk/ontology/objects/DischargePermit.ts",
+      "sha256": "a380984bc2d9ac09aaa542204da9ba591ab7087cb9550a25899af74ddc00bb82"
+    },
+    {
+      "path": "sdk/ontology/objects/EffluentAssessment.ts",
+      "sha256": "a52ce1fb75eeda704b9487741fcc554f0ae9d986520559e88647c19c2ca37797"
+    },
+    {
+      "path": "sdk/ontology/objects/Operator.ts",
+      "sha256": "c8eeaa271bd25c02cad04332cd093f15ec254d10c90ccd3c5d63b967daff26e8"
+    },
+    {
+      "path": "sdk/ontology/objects/WashBay.ts",
+      "sha256": "11286f1696dde82d3ad1a86f59a8156d68a43f5c45a6fcebb82ac32a4eca0289"
+    },
+    {
+      "path": "sdk/ontology/objects/WashPhase.ts",
+      "sha256": "cc12be27ecef383fc26966c6331222f218d0c5ea229c41e375a17f67862ec871"
+    },
+    {
+      "path": "sdk/ontology/objects/WashTicket.ts",
+      "sha256": "400d1e2be1a500ba6127b770684063bbfff7654988dca3312db35f1e6a894c58"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
