@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-4520-carwash" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-452-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.carwashops" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic4520carwash" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic4520Carwas" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Vehicle Wash Operations Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for vehicle washing and polishing operations covering ticket intake, effluent compliance, discharge permits, wash phases, and vehicle return." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/carwash-ops-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-4520 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-4520: cloud-itonami-isic-4520-carwash" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic4520CarwashToRepositoryAnchor",
+    "fromObject": "Isic4520SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic4520CarwashToCanonicalParent",
+    "fromObject": "Isic4520SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-4520-carwash-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "WashTicket": "entityId",
-  "WashPhase": "entityId",
-  "EffluentAssessment": "entityId",
-  "DischargePermit": "entityId",
-  "WashBay": "entityId",
-  "Operator": "entityId"
+  "Isic4520SchemeEntry": "schemeEntryId",
+  "Isic4520ConceptNode": "conceptNodeId",
+  "Isic4520CrosswalkEdge": "crosswalkEdgeId",
+  "Isic4520Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "create-wash-ticket": {
-    "objectType": "WashTicket",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic4520SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "advance-wash-phase": {
-    "objectType": "WashPhase",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic4520ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "submit-effluent-assessment": {
-    "objectType": "EffluentAssessment",
-    "primaryKey": "entityId"
-  },
-  "renew-discharge-permit": {
-    "objectType": "DischargePermit",
-    "primaryKey": "entityId"
-  },
-  "assign-operator-to-bay": {
-    "objectType": "WashBay",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic4520CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
