@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WashPhase } from './WashPhase.js';
-import type { DischargePermit } from './DischargePermit.js';
+import type { Isic4520SchemeEntry } from './Isic4520SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WashTicket {
+export namespace Isic4520Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
-    | 'estimatedCost'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeTimestamp'
-    | 'serviceTier'
-    | 'status'
-    | 'ticketId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vehiclePlate';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly phases: WashPhase.ObjectSet;
-    readonly requiredPermits: DischargePermit.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4520SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,18 +58,6 @@ export namespace WashTicket {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EstimatedCost'
-     */
-    readonly estimatedCost: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,27 +70,39 @@ export namespace WashTicket {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceTier'
+     *   display name: 'ReceiptId'
      */
-    readonly serviceTier: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TicketId'
+     *   display name: 'RootCid'
      */
-    readonly ticketId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,41 +118,41 @@ export namespace WashTicket {
     /**
      *   property status: active
      *
-     *   display name: 'VehiclePlate'
+     *   display name: 'VerifiedAt'
      */
-    readonly vehiclePlate: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WashTicket, WashTicket.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4520Receipt, Isic4520Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WashTicket.Props = keyof WashTicket.Props,
-  > = $Osdk.Instance<WashTicket, OPTIONS, K>;
+    K extends keyof Isic4520Receipt.Props = keyof Isic4520Receipt.Props,
+  > = $Osdk.Instance<Isic4520Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WashTicket.Props = keyof WashTicket.Props,
+    K extends keyof Isic4520Receipt.Props = keyof Isic4520Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WashTicket extends $ObjectTypeDefinition {
+export interface Isic4520Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WashTicket';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4520Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WashTicket.ObjectSet;
-    props: WashTicket.Props;
-    linksType: WashTicket.Links;
-    strictProps: WashTicket.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'WashTicket';
-    description: 'A customer-initiated wash service request that tracks the lifecycle from intake to vehicle return.';
-    displayName: 'Wash Ticket';
+    objectSet: Isic4520Receipt.ObjectSet;
+    props: Isic4520Receipt.Props;
+    linksType: Isic4520Receipt.Links;
+    strictProps: Isic4520Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4520Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4520.';
+    displayName: 'ISIC-4520 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface WashTicket extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      phases: $ObjectMetadata.Link<WashPhase, true>;
-      requiredPermits: $ObjectMetadata.Link<DischargePermit, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4520SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,18 +193,6 @@ export interface WashTicket extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EstimatedCost'
-       */
-      estimatedCost: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,27 +205,39 @@ export interface WashTicket extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceTier'
+       *   display name: 'ReceiptId'
        */
-      serviceTier: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TicketId'
+       *   display name: 'RootCid'
        */
-      ticketId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,25 +253,25 @@ export interface WashTicket extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VehiclePlate'
+       *   display name: 'VerifiedAt'
        */
-      vehiclePlate: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.WashTicket';
+    rid: 'ri.Isic4520Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WashTicket = {
+export const Isic4520Receipt = {
   type: 'object',
-  apiName: 'WashTicket',
+  apiName: 'Isic4520Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WashTicket',
+    rid: 'ri.Isic4520Receipt',
   },
-} satisfies WashTicket & { internalDoNotUseMetadata: { rid: string } } as WashTicket;
+} satisfies Isic4520Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4520Receipt;
